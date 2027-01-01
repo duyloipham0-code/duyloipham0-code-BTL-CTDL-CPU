@@ -122,6 +122,21 @@ ScheduleResult runFCFS(const std::vector<Process>& input) {
 
     return finalizeResult(std::move(p), std::move(gantt));
 }
+// ---------------------------------------------------------------------------
+// TODO (TV3 - A54588 / dogiavu): Cài đặt Round Robin gốc
+// Gợi ý:
+//   - ready queue FIFO (std::deque<int>)
+//   - khi lượng tử kết thúc tại thời điểm t: nạp các tiến trình có
+//     arrivalTime <= t vào ready queue TRƯỚC khi đẩy tiến trình vừa chạy
+//     trở lại cuối queue
+//   - nếu ready queue rỗng: CPU chờ tới arrival kế tiếp, ghi Gantt "IDLE"
+//   - cuối hàm: return finalizeResult(std::move(p), std::move(gantt));
+// ---------------------------------------------------------------------------
+ScheduleResult runRR(const std::vector<Process>& input, int q) {
+    (void)input;
+    (void)q;
+    return ScheduleResult{}; // TODO: thay bằng cài đặt thật
+}
 
 // ---------------------------------------------------------------------------
 // TODO (TV4 - A54909 / Darkness2207): Cài đặt Round Robin cải tiến
