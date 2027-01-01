@@ -1,5 +1,9 @@
 #include "scheduler.h"
 
+#include <algorithm>
+#include <deque>
+#include <iterator>
+#include <numeric>
 #include <string>
 #include <utility>
 #include <vector>
@@ -113,7 +117,88 @@ ScheduleResult runRR(const std::vector<Process>& input, int q) {
 //   - cuối hàm: return finalizeResult(std::move(p), std::move(gantt));
 // ---------------------------------------------------------------------------
 ScheduleResult runRRImproved(const std::vector<Process>& input, int q) {
-    (void)input;
-    (void)q;
-    return ScheduleResult{}; // TODO: thay bằng cài đặt thật
+    if (input.empty() || q <= 0) {
+        return ScheduleResult{};
+    }
+
+    std::vector<Process> p = input;
+    for (auto& proc : p) {
+        proc.remainingTime  = proc.burstTime;
+        proc.firstRunTime   = -1;
+        proc.finishTime     = -1;
+        proc.waitingTime    = 0;
+        proc.responseTime   = 0;
+        proc.turnaroundTime = 0;
+    }
+
+    const int n = static_cast<int>(p.size());
+    std::vector<int> order(n);
+    std::iota(order.begin(), order.end(), 0);
+    std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
+        return p[a].arrivalTime < p[b].arrivalTime;
+    });
+
+    std::deque<int> ready;
+    std::vector<GanttItem> gantt;
+    int nextIdx = 0;
+    int time = 0;
+    int completed = 0;
+
+    auto addArrivals = [&](int t) {
+        while (nextIdx < n && p[order[nextIdx]].arrivalTime <= t) {
+            ready.push_back(order[nextIdx]);
+            ++nextIdx;
+        }
+    };
+
+    addArrivals(time);
+
+    while (completed < n) {
+        if (ready.empty()) {
+            const int nextArrival = p[order[nextIdx]].arrivalTime;
+            if (time < nextArrival) {
+                gantt.push_back({"IDLE", time, nextArrival});
+                time = nextArrival;
+            }
+            addArrivals(time);
+            continue;
+        }
+
+        auto best = ready.begin();
+        for (auto it = std::next(ready.begin()); it != ready.end(); ++it) {
+            const int id = *it;
+            const int bestId = *best;
+            if (p[id].remainingTime < p[bestId].remainingTime ||
+                (p[id].remainingTime == p[bestId].remainingTime &&
+                 p[id].arrivalTime < p[bestId].arrivalTime)) {
+                best = it;
+            }
+        }
+        const int cur = *best;
+        ready.erase(best);
+
+        if (p[cur].firstRunTime == -1) {
+            p[cur].firstRunTime = time;
+        }
+
+        const int slice = std::min(q, p[cur].remainingTime);
+        const int start = time;
+        time += slice;
+        p[cur].remainingTime -= slice;
+        gantt.push_back({p[cur].id, start, time});
+
+        addArrivals(time);
+
+        if (p[cur].remainingTime == 0) {
+            p[cur].finishTime     = time;
+            p[cur].turnaroundTime = p[cur].finishTime - p[cur].arrivalTime;
+            p[cur].waitingTime    = p[cur].turnaroundTime - p[cur].burstTime;
+            p[cur].responseTime   = p[cur].firstRunTime - p[cur].arrivalTime;
+            ++completed;
+        } else {
+            ready.push_back(cur);
+        }
+    }
+
+    return finalizeResult(std::move(p), std::move(gantt));
 }
