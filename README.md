@@ -32,8 +32,8 @@ Chương trình mô phỏng và so sánh 3 thuật toán điều phối:
 
 ## 3. Cấu trúc thư mục
 
-```text
-.
+Toàn bộ mã nguồn và dữ liệu kiểm thử được tổ chức gọn gàng tại thư mục gốc để thuận tiện cho việc biên dịch và chạy thực nghiệm:
+
 | Nhóm | Tên file | Chức năng / Người phụ trách |
 | :--- | :--- | :--- |
 | **Khung chương trình** | `process.h` | Khai báo `struct Process`, `GanttItem`, `ScheduleResult` *(Phạm Duy Lợi)* |
@@ -48,8 +48,6 @@ Chương trình mô phỏng và so sánh 3 thuật toán điều phối:
 | | `expected.csv` | Bảng kết quả chuẩn đối chiếu thời gian chờ trung bình (`FCFS_W`, `RR_W`) |
 | **Kiểm thử & Tài liệu** | `custom_*.txt` | Các ca kiểm thử tự xây dựng *(Trần Văn Tuất — A54453)* |
 | | `README.md` | Hướng dẫn biên dịch, chạy chương trình và quy trình làm việc nhóm |
-
-```
 
 ---
 
