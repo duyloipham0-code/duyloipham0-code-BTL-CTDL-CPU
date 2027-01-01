@@ -4,6 +4,8 @@
 #include <utility>
 #include <vector>
 
+#include <algorithm>
+#include <numeric>
 // ===========================================================================
 // KHUNG SƯỜN (TV1 - Phạm Duy Lợi A54816) — đẩy lên nhánh main.
 //
@@ -84,24 +86,41 @@ static ScheduleResult finalizeResult(std::vector<Process> procs,
 //   - cuối hàm: return finalizeResult(std::move(p), std::move(gantt));
 // ---------------------------------------------------------------------------
 ScheduleResult runFCFS(const std::vector<Process>& input) {
-    (void)input;
-    return ScheduleResult{}; // TODO: thay bằng cài đặt thật
-}
+    std::vector<Process> p = input;
+    const int n = static_cast<int>(p.size());
 
-// ---------------------------------------------------------------------------
-// TODO (TV3 - A54588 / dogiavu): Cài đặt Round Robin gốc
-// Gợi ý:
-//   - ready queue FIFO (std::deque<int>)
-//   - khi lượng tử kết thúc tại thời điểm t: nạp các tiến trình có
-//     arrivalTime <= t vào ready queue TRƯỚC khi đẩy tiến trình vừa chạy
-//     trở lại cuối queue
-//   - nếu ready queue rỗng: CPU chờ tới arrival kế tiếp, ghi Gantt "IDLE"
-//   - cuối hàm: return finalizeResult(std::move(p), std::move(gantt));
-// ---------------------------------------------------------------------------
-ScheduleResult runRR(const std::vector<Process>& input, int q) {
-    (void)input;
-    (void)q;
-    return ScheduleResult{}; // TODO: thay bằng cài đặt thật
+    std::vector<int> order(n);
+    std::iota(order.begin(), order.end(), 0);
+
+    std::stable_sort(order.begin(), order.end(),
+        [&](int a, int b) {
+            return p[a].arrivalTime < p[b].arrivalTime;
+        });
+
+    std::vector<GanttItem> gantt;
+    int time = 0;
+
+    for (int idx : order) {
+        if (time < p[idx].arrivalTime) {
+            gantt.push_back({"IDLE", time, p[idx].arrivalTime});
+            time = p[idx].arrivalTime;
+        }
+
+        const int start = time;
+        const int end = start + p[idx].burstTime;
+
+        p[idx].remainingTime = 0;
+        p[idx].firstRunTime = start;
+        p[idx].finishTime = end;
+        p[idx].waitingTime = start - p[idx].arrivalTime;
+        p[idx].responseTime = p[idx].firstRunTime - p[idx].arrivalTime;
+        p[idx].turnaroundTime = end - p[idx].arrivalTime;
+
+        gantt.push_back({p[idx].id, start, end});
+        time = end;
+    }
+
+    return finalizeResult(std::move(p), std::move(gantt));
 }
 
 // ---------------------------------------------------------------------------
