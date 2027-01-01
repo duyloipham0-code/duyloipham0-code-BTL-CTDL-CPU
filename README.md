@@ -29,25 +29,42 @@ Chương trình mô phỏng và so sánh 3 thuật toán điều phối:
 3. **Round Robin (RR) cải tiến:** Trong hàng đợi sẵn sàng (`ready queue`), ưu tiên chọn tiến trình có `remainingTime` nhỏ nhất (tie-break theo `arrivalTime`, rồi thứ tự queue). Giúp giảm mạnh thời gian chờ trung bình với nhóm tiến trình ngắn/dài xen kẽ, nhưng có thể gây hiện tượng "đói CPU" (chờ lâu) cho tiến trình dài.
 
 ---
-
 ## 3. Cấu trúc thư mục
 
-Toàn bộ mã nguồn và dữ liệu kiểm thử được tổ chức gọn gàng tại thư mục gốc để thuận tiện cho việc biên dịch và chạy thực nghiệm:
+```text
+duyloipham0-code-BTL-CTDL-CPU/
+│
+├── 📄 README.md                 # Hướng dẫn biên dịch, chạy chương trình & quy trình nhóm
+│
+├── ⚙️ [Khung chương trình — Phạm Duy Lợi (A54816)]
+│   ├── process.h                # Định nghĩa struct Process, GanttItem, ScheduleResult
+│   ├── scheduler.h              # Khai báo giao diện hàm runFCFS, runRR, runRRImproved
+│   ├── io_handler.h             # Khai báo hàm đọc và kiểm tra dữ liệu đầu vào
+│   ├── io_handler.cpp           # Cài đặt đọc file, bỏ qua comment (#) & bắt lỗi đầu vào
+│   └── main.cpp                 # Menu chức năng (0–7), biểu đồ Gantt, thống kê & đo thời gian
+│
+├── 🧠 [Thuật toán điều phối]
+│   ├── fcfs.cpp                 # Thuật toán FCFS — Nguyễn Thị Xuân Phương (A55009)
+│   ├── round_robin.cpp          # Thuật toán Round Robin gốc — Đỗ Nguyễn Gia Vũ (A54588)
+│   └── improved.cpp             # Thuật toán RR cải tiến — Vũ Đình Tú (A54909)
+│
+├── 📊 [Dữ liệu chuẩn giảng viên cung cấp]
+│   ├── sample.txt               # Ca kiểm thử cơ bản
+│   ├── tie.txt                  # Ca kiểm thử trùng mốc thời gian đến & hết lượng tử q
+│   ├── idle.txt                 # Ca kiểm thử khoảng CPU rỗi (IDLE)
+│   ├── single.txt               # Ca kiểm thử 1 tiến trình
+│   ├── invalid.txt              # Ca kiểm thử dữ liệu lỗi (q <= 0)
+│   ├── cpu10.txt                # Bộ dữ liệu lớn 10 tiến trình
+│   ├── cpu100.txt               # Bộ dữ liệu lớn 100 tiến trình
+│   ├── cpu1000.txt              # Bộ dữ liệu lớn 1000 tiến trình
+│   └── expected.csv             # Kết quả chuẩn đối chiếu thời gian chờ trung bình
+│
+└── 🧪 [Kiểm thử tự xây dựng — Trần Văn Tuất (A54453)]
+    ├── custom_short_long.txt    # 1 tiến trình dài + 5 tiến trình ngắn (chứng minh tối ưu)
+    ├── custom_starvation.txt    # 1 tiến trình rất dài + 10 tiến trình ngắn (minh họa đói CPU)
+    └── custom_error.txt         # Dữ liệu lỗi tự tạo (arrival âm, trùng mã, burst = 0)
+```
 
-| Nhóm | Tên file | Chức năng / Người phụ trách |
-| :--- | :--- | :--- |
-| **Khung chương trình** | `process.h` | Khai báo `struct Process`, `GanttItem`, `ScheduleResult` *(Phạm Duy Lợi)* |
-| | `scheduler.h` | Khai báo giao diện 3 hàm thuật toán điều phối *(Phạm Duy Lợi)* |
-| | `io_handler.h` / `.cpp` | Đọc dữ liệu đầu vào, bỏ qua comment `#` và kiểm tra lỗi *(Phạm Duy Lợi)* |
-| | `main.cpp` | Menu chức năng (0–7), vẽ biểu đồ Gantt, thống kê & đo thời gian *(Phạm Duy Lợi)* |
-| **Thuật toán điều phối** | `fcfs.cpp` | Thuật toán FCFS *(Nguyễn Thị Xuân Phương — A55009)* |
-| | `round_robin.cpp` | Thuật toán Round Robin gốc *(Đỗ Nguyễn Gia Vũ — A54588)* |
-| | `improved.cpp` | Thuật toán Round Robin cải tiến *(Vũ Đình Tú — A54909)* |
-| **Dữ liệu chuẩn** | `sample.txt`, `tie.txt`, `idle.txt`, `single.txt`, `invalid.txt` | Bộ dữ liệu kiểm thử cơ bản và ca biên do giảng viên cung cấp |
-| | `cpu10.txt`, `cpu100.txt`, `cpu1000.txt` | Bộ dữ liệu lớn dùng để đo hiệu năng và thời gian chạy |
-| | `expected.csv` | Bảng kết quả chuẩn đối chiếu thời gian chờ trung bình (`FCFS_W`, `RR_W`) |
-| **Kiểm thử & Tài liệu** | `custom_*.txt` | Các ca kiểm thử tự xây dựng *(Trần Văn Tuất — A54453)* |
-| | `README.md` | Hướng dẫn biên dịch, chạy chương trình và quy trình làm việc nhóm |
 
 ---
 
