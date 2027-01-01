@@ -5,7 +5,7 @@
 
 | STT | Họ và tên | Mã SV | Nhiệm vụ chính | Nhánh Git |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | [Tên Nhóm trưởng] | [MSV] | Thiết kế cấu trúc dữ liệu, xử lý đọc/bắt lỗi đầu vào (`io_handler`), quản lý GitHub & tích hợp | `main` |
+| 1 | Phạm Duy Lợi | [A54816] | Thiết kế cấu trúc dữ liệu, xử lý đọc/bắt lỗi đầu vào (`io_handler`), quản lý GitHub & tích hợp | `main` |
 | 2 | [Tên Thành viên 2] | [MSV] | Cài đặt thuật toán FCFS (`scheduler.cpp`), viết Chương 2 & Chương 3 (FCFS) | `feature/fcfs` |
 | 3 | [Tên Thành viên 3] | [MSV] | Cài đặt thuật toán Round Robin & đánh giá đa lượng tử (`scheduler.cpp`), làm Slide | `feature/rr` |
 | 4 | [Tên Thành viên 4] | [MSV] | Đề xuất & cài đặt thuật toán cải tiến (`scheduler.cpp`), phân tích hiệu năng | `feature/improved` |
