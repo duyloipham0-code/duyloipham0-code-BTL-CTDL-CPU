@@ -34,16 +34,21 @@ Chương trình mô phỏng và so sánh 3 thuật toán điều phối:
 
 ```text
 .
-├── process.h                 # Khai báo struct Process, GanttItem, ScheduleResult
-├── io_handler.h/.cpp         # Đọc & kiểm tra tính hợp lệ dữ liệu đầu vào
-├── scheduler.h               # Khai báo runFCFS, runRR, runRRImproved
-├── fcfs.cpp                  # Thuật toán FCFS — Nguyễn Thị Xuân Phương (A55009)
-├── round_robin.cpp           # Thuật toán RR gốc — Đỗ Nguyễn Gia Vũ (A54588)
-├── improved.cpp              # Thuật toán RR cải tiến — Vũ Đình Tú (A54909)
-├── main.cpp                  # Menu 0–7, vẽ biểu đồ Gantt & đo thời gian — Phạm Duy Lợi (A54816)
-├── sample.txt, tie.txt...    # Bộ dữ liệu thầy/cô cung cấp + expected.csv
-├── custom_*.txt              # Các ca kiểm thử tự xây dựng + RESULTS.md
-└── README.md                 # Tài liệu hướng dẫn biên dịch, chạy và quy trình nhóm
+| Nhóm | Tên file | Chức năng / Người phụ trách |
+| :--- | :--- | :--- |
+| **Khung chương trình** | `process.h` | Khai báo `struct Process`, `GanttItem`, `ScheduleResult` *(Phạm Duy Lợi)* |
+| | `scheduler.h` | Khai báo giao diện 3 hàm thuật toán điều phối *(Phạm Duy Lợi)* |
+| | `io_handler.h` / `.cpp` | Đọc dữ liệu đầu vào, bỏ qua comment `#` và kiểm tra lỗi *(Phạm Duy Lợi)* |
+| | `main.cpp` | Menu chức năng (0–7), vẽ biểu đồ Gantt, thống kê & đo thời gian *(Phạm Duy Lợi)* |
+| **Thuật toán điều phối** | `fcfs.cpp` | Thuật toán FCFS *(Nguyễn Thị Xuân Phương — A55009)* |
+| | `round_robin.cpp` | Thuật toán Round Robin gốc *(Đỗ Nguyễn Gia Vũ — A54588)* |
+| | `improved.cpp` | Thuật toán Round Robin cải tiến *(Vũ Đình Tú — A54909)* |
+| **Dữ liệu chuẩn** | `sample.txt`, `tie.txt`, `idle.txt`, `single.txt`, `invalid.txt` | Bộ dữ liệu kiểm thử cơ bản và ca biên do giảng viên cung cấp |
+| | `cpu10.txt`, `cpu100.txt`, `cpu1000.txt` | Bộ dữ liệu lớn dùng để đo hiệu năng và thời gian chạy |
+| | `expected.csv` | Bảng kết quả chuẩn đối chiếu thời gian chờ trung bình (`FCFS_W`, `RR_W`) |
+| **Kiểm thử & Tài liệu** | `custom_*.txt` | Các ca kiểm thử tự xây dựng *(Trần Văn Tuất — A54453)* |
+| | `README.md` | Hướng dẫn biên dịch, chạy chương trình và quy trình làm việc nhóm |
+
 ```
 
 ---
